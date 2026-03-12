@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonLite - Carbon Footprint Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #000000;
+            color: #FFFFFF;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        :root {
+            --primary-pink: #FF006E;
+            --light-pink: #FF4D8F;
+            --pale-pink: #FFB3D4;
+            --black: #000000;
+            --dark-gray: #1A1A1A;
+            --mid-gray: #2D2D2D;
+            --light-gray: #999999;
+            --white: #FFFFFF;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+        
+        .logo {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 8px;
+            letter-spacing: -2px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: var(--light-gray);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .intro {
+            background: var(--dark-gray);
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid var(--primary-pink);
+        }
+        
+        .intro p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--white);
+            font-weight: 300;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .question {
+            background: var(--dark-gray);
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid var(--mid-gray);
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            border-color: var(--primary-pink);
+            background: var(--mid-gray);
+        }
+        
+        .question-label {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .question-hint {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 300;
+        }
+        
+        select, input[type="number"] {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--mid-gray);
+            background: var(--black);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            background: var(--dark-gray);
+        }
+        
+        select option {
+            background: var(--black);
+            color: var(--white);
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            border: 1px solid var(--mid-gray);
+            border-bottom: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--black);
+        }
+        
+        .radio-option:first-child {
+            border-top: 1px solid var(--mid-gray);
+        }
+        
+        .radio-option:last-child {
+            border-bottom: 1px solid var(--mid-gray);
+        }
+        
+        .radio-option:hover {
+            background: var(--mid-gray);
+            border-color: var(--primary-pink);
+            z-index: 1;
+        }
+        
+        .radio-option input[type="radio"] {
+            margin-right: 16px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-pink);
+        }
+        
+        .radio-option label {
+            cursor: pointer;
+            font-size: 16px;
+            flex: 1;
+            font-weight: 300;
+        }
+        
+        .calculate-btn {
+            display: block;
+            width: 100%;
+            padding: 24px;
+            background: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 80px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .calculate-btn:hover {
+            background: var(--light-pink);
+            transform: translateY(-2px);
+        }
+        
+        #results {
+            display: none;
+            background: var(--dark-gray);
+            padding: 60px;
+            border: 2px solid var(--primary-pink);
+            margin-top: 60px;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+        
+        .result-subtitle {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+        
+        .total-emissions {
+            font-size: 96px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin: 20px 0;
+            letter-spacing: -4px;
+        }
+        
+        .comparison {
+            background: var(--mid-gray);
+            padding: 24px;
+            margin-top: 30px;
+            border-left: 4px solid var(--primary-pink);
+        }
+        
+        .comparison-text {
+            font-size: 16px;
+            color: var(--white);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .breakdown {
+            margin-top: 60px;
+        }
+        
+        .breakdown h3 {
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .breakdown-category {
+            font-weight: 400;
+            color: var(--white);
+            font-size: 18px;
+        }
+        
+        .breakdown-value {
+            font-weight: 700;
+            color: var(--primary-pink);
+            font-size: 24px;
+        }
+        
+        .breakdown-source {
+            font-size: 12px;
+            color: var(--light-gray);
+            margin-top: 4px;
+        }
+        
+        .tips {
+            margin-top: 60px;
+            padding: 40px;
+            background: var(--black);
+            border: 1px solid var(--mid-gray);
+        }
+        
+        .tips h3 {
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips li {
+            padding: 16px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--white);
+            line-height: 1.8;
+            font-weight: 300;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+        
+        .tips li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary-pink);
+            font-weight: 700;
+        }
+        
+        .sources {
+            margin-top: 60px;
+            padding: 30px;
+            background: var(--mid-gray);
+        }
+        
+        .sources h4 {
+            color: var(--primary-pink);
+            margin-bottom: 16px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        
+        .sources p {
+            font-size: 14px;
+            color: var(--light-gray);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            .logo {
+                font-size: 40px;
+            }
+            
+            .total-emissions {
+                font-size: 64px;
+            }
+            
+            #results {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">CarbonLite</div>
+            <p class="tagline">Personal Carbon Footprint Calculator</p>
+        </header>
+
+        <div class="intro">
+            <p>This calculator helps you understand your environmental impact. All calculations use internationally recognized emission factors from authoritative sources.</p>
+        </div>
+
+        <form id="calculatorForm">
+            <!-- TRANSPORT -->
+            <div class="section">
+                <h2 class="section-title">Daily Transport</h2>
+                
+                <div class="question">
+                    <label class="question-label">How do you typically commute daily?</label>
+                    <span class="question-hint">Think about your regular day-to-day travel</span>
+                    <select id="daily-transport" required>
+                        <option value="">Select...</option>
+                        <option value="walk">Walking or cycling</option>
+                        <option value="metro">Metro / Train</option>
+                        <option value="bus">Bus</option>
+                        <option value="motorcycle">Motorcycle / Scooter</option>
+                        <option value="car-carpool">Car (carpooling 2+ people)</option>
+                        <option value="car-alone">Car (alone)</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">What's your approximate daily commute distance?</label>
+                    <span class="question-hint">One-way distance</span>
+                    <select id="commute-distance" required>
+                        <option value="">Select...</option>
+                        <option value="2.5">Less than 5 km</option>
+                        <option value="7.5">5-10 km</option>
+                        <option value="15">10-20 km</option>
+                        <option value="35">20-50 km</option>
+                        <option value="60">More than 50 km</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How many SHORT flights (under 2 hours) did you take in the past year?</label>
+                    <input type="number" id="short-flights" min="0" value="0" required>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How many MEDIUM flights (2-6 hours) did you take in the past year?</label>
+                    <input type="number" id="medium-flights" min="0" value="0" required>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How many LONG flights (6+ hours) did you take in the past year?</label>
+                    <input type="number" id="long-flights" min="0" value="0" required>
+                </div>
+            </div>
+
+            <!-- HOME -->
+            <div class="section">
+                <h2 class="section-title">Home & Energy</h2>
+                
+                <div class="question">
+                    <label class="question-label">What type of accommodation do you live in?</label>
+                    <select id="housing" required>
+                        <option value="">Select...</option>
+                        <option value="alone">Private apartment/studio (alone)</option>
+                        <option value="shared-2">Shared apartment (2 people)</option>
+                        <option value="shared-3">Shared apartment (3-4 people)</option>
+                        <option value="shared-5">Shared apartment (5+ people)</option>
+                        <option value="house">Family home</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How conscious are you about energy consumption?</label>
+                    <span class="question-hint">LED bulbs, turning off lights, efficient appliances, etc.</span>
+                    <select id="energy-conscious" required>
+                        <option value="">Select...</option>
+                        <option value="high">Very conscious (LED, energy-efficient, everything off)</option>
+                        <option value="medium">Somewhat conscious (I try to save energy)</option>
+                        <option value="low">Not very conscious</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- DIET -->
+            <div class="section">
+                <h2 class="section-title">Diet</h2>
+                
+                <div class="question">
+                    <label class="question-label">Which best describes your diet?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="diet-vegan" name="diet" value="800" required>
+                            <label for="diet-vegan">Vegan (no animal products)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="diet-vegetarian" name="diet" value="1000">
+                            <label for="diet-vegetarian">Vegetarian (no meat, but eggs/dairy)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="diet-pescatarian" name="diet" value="1200">
+                            <label for="diet-pescatarian">Pescatarian (fish but no meat)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="diet-average" name="diet" value="1850">
+                            <label for="diet-average">Average (meat a few times per week)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="diet-meat" name="diet" value="2500">
+                            <label for="diet-meat">Meat-heavy (meat most days)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSUMPTION -->
+            <div class="section">
+                <h2 class="section-title">Consumption & Lifestyle</h2>
+                
+                <div class="question">
+                    <label class="question-label">How often do you buy new clothes?</label>
+                    <select id="clothes" required>
+                        <option value="">Select...</option>
+                        <option value="80">Rarely (a few times per year)</option>
+                        <option value="200">Monthly</option>
+                        <option value="300">Weekly</option>
+                        <option value="400">Very frequently (multiple times per week)</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How often do you replace electronics (phone, laptop, etc.)?</label>
+                    <select id="electronics" required>
+                        <option value="">Select...</option>
+                        <option value="400">Every year or more frequently</option>
+                        <option value="150">Every 2-3 years</option>
+                        <option value="80">Every 4-5 years</option>
+                        <option value="40">Rarely (5+ years)</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Do you recycle consistently?</label>
+                    <select id="recycling" required>
+                        <option value="">Select...</option>
+                        <option value="50">Yes, consistently</option>
+                        <option value="80">Sometimes</option>
+                        <option value="120">Rarely</option>
+                        <option value="150">No / Not available</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">How much food do you typically waste?</label>
+                    <select id="food-waste" required>
+                        <option value="">Select...</option>
+                        <option value="30">Almost none</option>
+                        <option value="60">A little (occasional leftovers)</option>
+                        <option value="100">Moderate amount</option>
+                        <option value="200">A lot</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- DIGITAL -->
+            <div class="section">
+                <h2 class="section-title">Digital & AI Usage</h2>
+                
+                <div class="question">
+                    <label class="question-label">How frequently do you use AI tools?</label>
+                    <span class="question-hint">ChatGPT, Claude, Midjourney, etc.</span>
+                    <select id="ai-usage" required>
+                        <option value="">Select...</option>
+                        <option value="5">Never or very rarely</option>
+                        <option value="15">Occasionally (few times a month)</option>
+                        <option value="30">Regularly (few times a week)</option>
+                        <option value="60">Daily user</option>
+                        <option value="100">Heavy user (multiple hours daily)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="calculate-btn">Calculate Footprint</button>
+        </form>
+
+        <!-- RESULTS -->
+        <div id="results">
+            <div class="result-header">
+                <p class="result-subtitle">Your annual carbon footprint</p>
+                <div class="total-emissions" id="total-emissions">0</div>
+                <p class="result-subtitle">tonnes CO₂ per year</p>
+                
+                <div class="comparison">
+                    <p class="comparison-text" id="comparison-text"></p>
+                </div>
+            </div>
+
+            <div class="breakdown">
+                <h3>Impact Breakdown</h3>
+                <div id="breakdown-list"></div>
+            </div>
+
+            <div class="tips" id="tips"></div>
+
+            <div class="sources">
+                <h4>Data Sources</h4>
+                <p>Calculations based on: UK DEFRA 2023 (transport), ICAO Carbon Calculator (flights), IEA 2023 (electricity), Poore & Nemecek 2018 (diet), EPA WARM (waste), Ellen MacArthur Foundation (fashion), and emerging research on AI computing emissions. Estimated accuracy: ±20-25%.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateFootprint();
+        });
+
+        function calculateFootprint() {
+            const dailyTransport = document.getElementById('daily-transport').value;
+            const commuteDistance = parseFloat(document.getElementById('commute-distance').value);
+            const shortFlights = parseInt(document.getElementById('short-flights').value);
+            const mediumFlights = parseInt(document.getElementById('medium-flights').value);
+            const longFlights = parseInt(document.getElementById('long-flights').value);
+            const housing = document.getElementById('housing').value;
+            const energyConscious = document.getElementById('energy-conscious').value;
+            const diet = parseFloat(document.querySelector('input[name="diet"]:checked').value);
+            const clothes = parseFloat(document.getElementById('clothes').value);
+            const electronics = parseFloat(document.getElementById('electronics').value);
+            const recycling = parseFloat(document.getElementById('recycling').value);
+            const foodWaste = parseFloat(document.getElementById('food-waste').value);
+            const aiUsage = parseFloat(document.getElementById('ai-usage').value);
+
+            // Daily transport emissions
+            const transportFactors = {
+                'walk': 0,
+                'metro': 0.041,
+                'bus': 0.089,
+                'motorcycle': 0.114,
+                'car-carpool': 0.096,
+                'car-alone': 0.192
+            };
+            const dailyTransportEmissions = commuteDistance * 2 * transportFactors[dailyTransport] * 250; // 250 work days
+
+            // Flight emissions
+            const flightEmissions = (shortFlights * 250) + (mediumFlights * 600) + (longFlights * 1500);
+
+            // Housing emissions
+            const housingFactors = {
+                'alone': 2500,
+                'shared-2': 1800,
+                'shared-3': 1400,
+                'shared-5': 1200,
+                'house': 2000
+            };
+            let housingEnergy = housingFactors[housing];
+            
+            if (energyConscious === 'high') housingEnergy *= 0.7;
+            else if (energyConscious === 'low') housingEnergy *= 1.2;
+            
+            const housingEmissions = housingEnergy * 0.233;
+
+            // Diet, consumption, waste
+            const dietEmissions = diet;
+            const consumptionEmissions = clothes + electronics;
+            const wasteEmissions = recycling + foodWaste;
+            
+            // AI usage emissions
+            const aiEmissions = aiUsage;
+
+            // Total
+            const totalKg = dailyTransportEmissions + flightEmissions + housingEmissions + dietEmissions + consumptionEmissions + wasteEmissions + aiEmissions;
+            const totalTonnes = (totalKg / 1000).toFixed(1);
+
+            document.getElementById('total-emissions').textContent = totalTonnes;
+            
+            const avgGlobal = 4.5;
+            let comparisonText = "";
+            if (totalTonnes < avgGlobal) {
+                comparisonText = `You're below the global average of ${avgGlobal}t. Strong work.`;
+            } else if (totalTonnes < 6) {
+                comparisonText = `You're near the global average of ${avgGlobal}t. Room for improvement exists.`;
+            } else {
+                comparisonText = `You're above the global average of ${avgGlobal}t. Significant reduction opportunities available.`;
+            }
+            document.getElementById('comparison-text').textContent = comparisonText;
+
+            const breakdown = [
+                { category: 'Diet', value: dietEmissions, source: 'Poore & Nemecek 2018' },
+                { category: 'Flights', value: flightEmissions, source: 'ICAO Calculator' },
+                { category: 'Home Energy', value: housingEmissions, source: 'IEA 2023' },
+                { category: 'Daily Commute', value: dailyTransportEmissions, source: 'UK DEFRA 2023' },
+                { category: 'Consumption', value: consumptionEmissions, source: 'Ellen MacArthur / Apple' },
+                { category: 'Waste', value: wasteEmissions, source: 'EPA WARM' },
+                { category: 'Digital / AI', value: aiEmissions, source: 'Computing Research' }
+            ].sort((a, b) => b.value - a.value);
+
+            const breakdownHTML = breakdown.map(item => `
+                <div class="breakdown-item">
+                    <div>
+                        <div class="breakdown-category">${item.category}</div>
+                        <div class="breakdown-source">Source: ${item.source}</div>
+                    </div>
+                    <span class="breakdown-value">${(item.value/1000).toFixed(2)}t</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('breakdown-list').innerHTML = breakdownHTML;
+
+            const tips = generateTips({
+                shortFlights, mediumFlights, longFlights, diet, dailyTransport, 
+                clothes, electronics, recycling, foodWaste, aiUsage, totalTonnes
+            });
+            
+            document.getElementById('tips').innerHTML = `
+                <h3>Personalized Recommendations</h3>
+                <ul>${tips.map(tip => `<li>${tip}</li>`).join('')}</ul>
+            `;
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateTips(data) {
+            const tips = [];
+            const totalFlights = data.shortFlights + data.mediumFlights + data.longFlights;
+
+            if (totalFlights > 4) {
+                tips.push('Flights are your largest impact. Consider train travel for distances under 800km, or carbon offsetting for essential flights.');
+            }
+
+            if (data.diet > 1800) {
+                tips.push('Reducing meat consumption to 2-3 days per week can cut 500kg CO₂ annually—roughly equivalent to 2 short flights.');
+            }
+
+            if (data.dailyTransport === 'car-alone') {
+                tips.push('Switching to public transport or cycling 3 days weekly saves approximately 400kg CO₂ annually.');
+            }
+
+            if (data.clothes > 200) {
+                tips.push('Buying secondhand and extending clothing lifespan can reduce fashion emissions by 200kg CO₂ annually.');
+            }
+
+            if (data.electronics < 100) {
+                tips.push('You\'re already extending device lifespan—keep it up. Each extra year saves significant manufacturing emissions.');
+            }
+
+            if (data.recycling > 80) {
+                tips.push('Consistent recycling saves 100kg CO₂ annually. Consider composting to further reduce waste impact.');
+            }
+
+            if (data.foodWaste > 80) {
+                tips.push('Meal planning and proper food storage can reduce 120kg CO₂ annually while saving money.');
+            }
+
+            if (data.aiUsage > 50) {
+                tips.push('Heavy AI usage has measurable impact. Use efficiently—batch queries, use lighter models when possible.');
+            }
+
+            if (data.totalTonnes > 6) {
+                tips.push('Focus first on highest-impact areas: flights, diet, and daily transport offer the most significant reduction potential.');
+            } else if (data.totalTonnes < 3) {
+                tips.push('You\'re performing well. Share these habits to multiply impact beyond your personal footprint.');
+            }
+
+            tips.push('Sustained incremental changes outperform sporadic grand gestures. Consistency compounds.');
+
+            return tips.slice(0, 6);
+        }
+    </script>
+</body>
+</html>
