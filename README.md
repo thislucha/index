@@ -31,7 +31,7 @@ simplicity and easy deployment.
 
 ## Live demo
 
-[View the calculator](#) <!-- add your GitHub Pages link here once enabled -->
+[View the calculator](https://thislucha.github.io/carbon-footprint-calculator/) <!-- add your GitHub Pages link here once enabled -->
 
 ## Context
 
