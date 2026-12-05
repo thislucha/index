@@ -29,9 +29,9 @@ actionable for a university community.
 Single-file HTML implementation — no backend, no dependencies. Built for
 simplicity and easy deployment.
 
-## Live demo
+## Run locally
 
-[View the calculator](https://thislucha.github.io/carbon-footprint-calculator/) <!-- add your GitHub Pages link here once enabled -->
+Download [index.html](./index.html) and open it in your browser.
 
 ## Context
 
